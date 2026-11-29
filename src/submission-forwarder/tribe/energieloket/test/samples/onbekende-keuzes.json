@@ -1,0 +1,39 @@
+{
+  "tribeEnvironment": "ENERGIELOKET",
+  "tribeSubmissionType": "ENERGIELOKET_INWONER",
+  "pdf": "https://example.com/documenten/api/v1/enkelvoudiginformatieobjecten/00000000-0000-4000-8000-000000000002",
+  "reference": "OF-TEST-ONBEKEND",
+  "attachments": [],
+  "formName": "TEST onbekende keuzes",
+  "energieloket": {
+    "aanvrager": {
+      "naam": "TEST Onbekende Keuzes",
+      "emailadres": "test-onbekende-keuzes@example.org",
+      "contactVoorkeur": "viaPost"
+    },
+    "adres": {
+      "postcode": "0000AD",
+      "huisnummer": "7",
+      "straatnaam": "Testlaan",
+      "woonplaats": "Tëstdorp"
+    },
+    "woning": {
+      "soort": "woonboot",
+      "verwarming": "houtkachel",
+      "verwarmingAnders": "met TEST toelichting",
+      "verbeteringenGedaan": {
+        "dakisolatie": true,
+        "thuisbatterij": true
+      },
+      "wensen": {
+        "warmtepompboiler": true
+      },
+      "eigenaarBewoner": "weet ik niet"
+    },
+    "bekendheid": {
+      "kanalen": {
+        "viaDePostduif": true
+      }
+    }
+  }
+}

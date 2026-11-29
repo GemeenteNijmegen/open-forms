@@ -9,9 +9,9 @@
   "formName": "Vragen adviesgesprek duurzaam wonen Energieloket VvE",
   "energieloket": {
     "aanvrager": {
-      "naam": "TEST Testpersoon",
+      "naam": "TEST Renée VvE-Acceptatie",
       "emailadres": "",
-      "telefoonnummer": "0000000000",
+      "telefoonnummer": "0000000002",
       "contactVoorkeur": "viaTelefoon"
     },
     "woning": {
@@ -22,14 +22,14 @@
       "ventilatie": "doorHetOpenenVanRoostersOfRamen"
     },
     "vve": {
-      "naam": "VvE Voorbeeldstraat 1-11",
+      "naam": "TEST VvE Proefplein 1-11",
       "adressen": [
         {
-          "straatnaam": "Voorbeeldstraat",
+          "straatnaam": "Proefplein",
           "huisnummers": "1 tot en met 11"
         },
         {
-          "straatnaam": "Proefplein",
+          "straatnaam": "Testhof",
           "huisnummers": "2 tot en met 6"
         }
       ],
@@ -58,7 +58,7 @@
       "kanalen": {
         "viaEenNieuwsbrief": true
       },
-      "nieuwsbrief": "nieuwsbrief duurzaamheid"
+      "nieuwsbrief": "TEST nieuwsbrief"
     },
     "afspraak": {
       "huisbezoekGewenst": "ja"

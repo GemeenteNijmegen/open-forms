@@ -1,0 +1,67 @@
+{
+  "persoon": {
+    "FirstName": "TEST Zoë",
+    "MiddleName": "d'",
+    "LastName": "Tèstpersoon-Ünal",
+    "EmailAddress": "test-alle-velden@example.org",
+    "PhoneNumber": "0000000003",
+    "Address": {
+      "Street": "Proefstraat",
+      "HouseNumber": 2,
+      "HouseNumberSuffix": "bis",
+      "Postalcode": "0000AB",
+      "City": "Lent"
+    },
+    "Person": [
+      {
+        "@odata.type": "#OData.Relationship.Person.Private",
+        "ExternalIds": [
+          {
+            "Service": "OpenForms",
+            "Type": "Energieloket.Particulier",
+            "Id": "OF-TEST-ALLE"
+          }
+        ]
+      }
+    ],
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Persoon",
+        "Id": "OF-TEST-ALLE"
+      }
+    ]
+  },
+  "vve": {
+    "_00c80aa2__37df__4a25__8bb9__f76e0b43f8a9": "TEST VvE Voorbeeldplein 1-11",
+    "_35bf3758__43b9__41e0__81f6__e0273a943fc4": 14,
+    "cfed9f58__f19b__44a7__a27e__cf1614e45789": "1965",
+    "b8d66639__a976__4faa__a921__477a52c34dee": {
+      "ID": "65eb38bd-a7b6-4472-80e4-810edd9268ed"
+    },
+    "_5d7a3721__6f5a__4e01__94f1__982b43ba25fb": 75,
+    "_080804b6__bfa6__400b__adf1__97bbfee2f9ad": "1987",
+    "_4b197f02__4894__409d__be28__2dc5a633aeee": true,
+    "_4f5cf471__7b3c__42fb__8486__86bf1b2b488a": false,
+    "bdf8d137__e37a__4020__8dc3__88aef053fe9d": "dakisolatie, nieuwe voordeuren",
+    "_96ad7125__1ff8__4eef__a842__f50b7e6a7ea1": "zonnepanelen, dakisolatie",
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.VvE",
+        "Id": "OF-TEST-ALLE"
+      }
+    ]
+  },
+  "notitie": {
+    "Content": "Referentie: OF-TEST-ALLE\nWelke adressen horen bij de VvE?\nstraatnaam: Voorbeeldplein, huisnummers: 1 tot en met 11\nstraatnaam: Proefsingel, huisnummers: 2-6 even, postcode: 0000 AE\nOm welk soort huizen gaat het?: anders\nWelk soort huizen dan?: woonboten\nZijn er naast koophuizen ook huurhuizen binnen de VvE?: ja\nOm welk soort huurhuizen gaat het?: particuliere verhuur\nIs er een hoofd- en ondersplitsing binnen de VvE?: onbekend\nWelke andere functie(s) dan wonen zijn er?: TEST winkel\nUw gasverbruik per jaar (m3): 1200\nUw elektriciteitsverbruik per jaar (kWh): -800\nHoe wordt uw huis verwarmd?: anders\nHoe wordt uw huis dan verwarmd?: pelletkachel\nUit welk jaar is dit systeem?: 2016\nHoe wordt uw huis geventileerd?: anders\nHoe wordt uw huis dan geventileerd?: dakventilator\nHoe heeft u van het Energieloket gehoord?: via een lokale krant/wijkblad (testwijkblad), via de website van een lokale krant/wijkblad (testwebsite), via sociale media (testmedium), via andere acties van de gemeente (testactie), via een nieuwsbrief (testnieuwsbrief), anders (TEST bibliotheek)\nBijgevoegd: splitsingsakte\nWilt u het gesprek bij u thuis?: ja\nHoe wilt u dat de gemeente contact met u opneemt?: via e-mail\nOpmerkingen: TEST \"aanhalingstekens\" & <tekens>, een tab en een nieuwe regel",
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Notitie",
+        "Id": "OF-TEST-ALLE"
+      }
+    ]
+  },
+  "choicesAsText": []
+}
