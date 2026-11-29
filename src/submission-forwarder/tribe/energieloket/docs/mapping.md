@@ -138,6 +138,8 @@ Woning en VvE hebben veel meer velden dan de formulieren. Deze vult het loket ze
 
 ## Verwerking
 
+De vertaling naar Tribe doen de mappers in de [Energieloket-README](../README.md). Deze regels gelden voor beide formulieren.
+
 ### Naam
 
 Beide formulieren hebben één naamveld, Tribe heeft voornaam, tussenvoegsel en achternaam. Zijn `aanvrager.voornaam` of `aanvrager.achternaam` gevuld, dan gebruikt de koppeling die. Anders komt `aanvrager.naam` in zijn geheel in de achternaam.
@@ -153,6 +155,14 @@ Een keuzewaarde uit het formulier gaat naar de bijbehorende waarde in de Tribe-k
 ### Ja, nee, onbekend
 
 VvE-vragen met `ja`, `nee` en `onbekend` gaan naar een ja/nee-veld in Tribe. Bij `onbekend` blijft het veld leeg en staat het antwoord in de notitie, want een leeg veld en nee zien er in Tribe hetzelfde uit.
+
+### Tekst
+
+Witruimte voor en achter een antwoord gaat eraf en een harde spatie wordt een gewone spatie, ook in de notitie. Een antwoord dat daarna leeg is, gaat niet naar Tribe.
+
+### Notitie
+
+De notitie heeft per regel een vraag uit het formulier en het antwoord, in de volgorde van het formulier. Een keuze staat er met de tekst van de optie uit het formulier, bij selectievakjes de aangevinkte opties achter elkaar. Bij de adressenlijst van de VvE staat elk item op een eigen regel met al zijn sleutels en waarden. Op acceptatie is de eerste regel TEST ACCEPTATIE. Een vraag zonder antwoord staat er niet in.
 
 ## Vragen en antwoorden
 
