@@ -30,6 +30,6 @@ In choicesAsText staan alleen veldnamen, geen antwoorden. De verwerking logt ze,
 | Pad | Wat |
 |---|---|
 | constants.ts | Alle Tribe-ID's van het Energieloket: entiteiten, velden per entiteit en keuzewaarden, met leesbare namen. |
-| mappers | De mappers voor inwoner en VvE, met wat beide gebruiken (persoon, notitie). |
+| mappers | De mappers voor inwoner en VvE, met wat beide gebruiken: persoon, notitie en het opschonen van waarden. |
 | test | Per scenario een inzending en de verwachte bodies naast elkaar in test/samples. |
 | docs | [Mapping](docs/mapping.md) en [datamodel](docs/datamodel.md). |
