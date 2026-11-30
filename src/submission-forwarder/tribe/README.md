@@ -60,7 +60,6 @@ Deze PR. De eerste echte aanroep naar Tribe.
 - De verwerking maakt een Persoon aan met naam, e-mail, telefoon en adres, en in dezelfde aanroep de rol Particulier waarmee hij straks aan de woning hangt.
 - Elke aanroep naar Tribe staat in de logs met het OF-nummer, de stap, de Tribe-ID en de duur.
 - Dezelfde inzending opnieuw verwerken maakt geen tweede persoon. Is de uitkomst van een aanroep onzeker, dan stopt de verwerking. Een nieuwe aanmelding van dezelfde persoon geeft wel een nieuwe persoon.
-- Acceptatie stuurt inzendingen echt naar Tribe, ook die van Autodelen.
 
 ## 6. Inwoner: hele keten
 
