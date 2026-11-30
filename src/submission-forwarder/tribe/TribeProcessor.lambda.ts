@@ -8,6 +8,7 @@ const env = environmentVariables([
   'TRIBE_BASE_URL',
   'TRIBE_TOKEN_URL',
   'TRIBE_AUTODELEN_SECRET_ARN',
+  'TRIBE_ENERGIELOKET_SECRET_ARN',
   'TRIBE_SEND_MODE',
 ]);
 
@@ -28,6 +29,7 @@ export async function handler(event: unknown) {
     tokenUrl: env.TRIBE_TOKEN_URL,
     environmentSecretArns: {
       AUTODELEN: env.TRIBE_AUTODELEN_SECRET_ARN,
+      ENERGIELOKET: env.TRIBE_ENERGIELOKET_SECRET_ARN,
     },
   });
 
