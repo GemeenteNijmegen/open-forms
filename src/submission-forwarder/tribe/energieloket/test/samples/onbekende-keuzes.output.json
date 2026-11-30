@@ -1,0 +1,71 @@
+{
+  "persoon": {
+    "LastName": "TEST Onbekende Keuzes",
+    "EmailAddress": "test-onbekende-keuzes@example.org",
+    "Address": {
+      "Street": "Testlaan",
+      "HouseNumber": 7,
+      "Postalcode": "0000AD",
+      "City": "Tëstdorp"
+    },
+    "Person": [
+      {
+        "@odata.type": "#OData.Relationship.Person.Private",
+        "ExternalIds": [
+          {
+            "Service": "OpenForms",
+            "Type": "Energieloket.Particulier",
+            "Id": "OF-TEST-ONBEKEND"
+          }
+        ]
+      }
+    ],
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Persoon",
+        "Id": "OF-TEST-ONBEKEND"
+      }
+    ]
+  },
+  "woning": {
+    "_6d03d538__188f__4281__b857__00aa82ae173b": "Testlaan 7",
+    "a381bd06__691d__4a71__a232__72edc01ef2b6": "Testlaan",
+    "fa93aaea__45e7__4d78__aef3__969879d15a2a": "7",
+    "_6038fdfc__f70c__4ea0__8059__84b5ea804a9f": "0000AD",
+    "_83676cbd__b582__41a4__ab5d__7118c914930a": "houtkachel, met TEST toelichting",
+    "_284583f2__ea5c__4db8__98a0__edc465012a5b": [
+      {
+        "ID": "7e1423c7-2597-4dd6-8835-5f58c1fb02ee"
+      }
+    ],
+    "_8a65efb4__f017__487c__864a__a05adc8f1b3c": "thuisbatterij",
+    "_8e247522__abc7__4691__aaf5__5fc51260838b": "warmtepompboiler",
+    "_89daa274__6739__4704__8f17__184b29669bc6": "viaDePostduif",
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Woning",
+        "Id": "OF-TEST-ONBEKEND"
+      }
+    ]
+  },
+  "notitie": {
+    "Content": "Referentie: OF-TEST-ONBEKEND\nWoonplaats: Tëstdorp\nOm welk soort huis gaat het?: woonboot\nWoont de eigenaar er zelf?: weet ik niet\nHoe wilt u dat de gemeente contact met u opneemt?: viaPost",
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Notitie",
+        "Id": "OF-TEST-ONBEKEND"
+      }
+    ]
+  },
+  "choicesAsText": [
+    "adres.woonplaats",
+    "woning.soort",
+    "woning.verwarming",
+    "woning.verbeteringenGedaan",
+    "woning.wensen",
+    "woning.eigenaarBewoner"
+  ]
+}

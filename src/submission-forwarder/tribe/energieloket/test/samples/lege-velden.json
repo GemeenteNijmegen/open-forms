@@ -1,0 +1,33 @@
+{
+  "tribeEnvironment": "ENERGIELOKET",
+  "tribeSubmissionType": "ENERGIELOKET_INWONER",
+  "pdf": "https://example.com/documenten/api/v1/enkelvoudiginformatieobjecten/00000000-0000-4000-8000-000000000003",
+  "reference": "OF-TEST-LEEG",
+  "attachments": [],
+  "formName": "TEST lege velden",
+  "energieloket": {
+    "aanvrager": {
+      "naam": "  ",
+      "emailadres": "",
+      "telefoonnummer": null
+    },
+    "adres": {
+      "postcode": "",
+      "huisnummer": null,
+      "straatnaam": " ",
+      "woonplaats": ""
+    },
+    "woning": {
+      "soort": "",
+      "gasverbruikM3": null,
+      "verbeteringenGedaan": {
+        "dakisolatie": false
+      }
+    },
+    "bekendheid": {
+      "kanalen": {},
+      "anders": " "
+    },
+    "afspraak": null
+  }
+}

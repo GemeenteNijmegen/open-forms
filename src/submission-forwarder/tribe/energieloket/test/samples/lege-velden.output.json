@@ -1,0 +1,43 @@
+{
+  "persoon": {
+    "Person": [
+      {
+        "@odata.type": "#OData.Relationship.Person.Private",
+        "ExternalIds": [
+          {
+            "Service": "OpenForms",
+            "Type": "Energieloket.Particulier",
+            "Id": "OF-TEST-LEEG"
+          }
+        ]
+      }
+    ],
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Persoon",
+        "Id": "OF-TEST-LEEG"
+      }
+    ]
+  },
+  "woning": {
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Woning",
+        "Id": "OF-TEST-LEEG"
+      }
+    ]
+  },
+  "notitie": {
+    "Content": "Referentie: OF-TEST-LEEG",
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Notitie",
+        "Id": "OF-TEST-LEEG"
+      }
+    ]
+  },
+  "choicesAsText": []
+}
