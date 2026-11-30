@@ -96,7 +96,8 @@
       "verbeteringenGedaanAnders": "nieuwe voordeuren",
       "verbeteringenGewenst": "zonnepanelen",
       "wensen": {
-        "dakisolatie": true
+        "dakisolatie": true,
+        "hrGlasInBestaandeKozijnen": true
       },
       "splitsingsakteToegevoegd": true,
       "mjopToegevoegd": false,

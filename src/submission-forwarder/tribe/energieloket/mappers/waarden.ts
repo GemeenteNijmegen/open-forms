@@ -25,15 +25,29 @@ export function postcode(value: unknown): string | undefined {
   return text(value)?.replace(/\s/g, '').toUpperCase();
 }
 
-// Splits "12a" or "12 a" into number and addition, unless the form delivered the addition separately.
+/**
+ * The leading digits are the number; the rest of the field and a separately delivered addition together form the addition.
+ * Without leading digits, such as "hs", the field stays whole as the number.
+ */
 export function splitHuisnummer(huisnummer: unknown, toevoeging: unknown): { nummer?: string; toevoeging?: string } {
   const nummer = text(huisnummer);
   const losseToevoeging = text(toevoeging);
-  if (nummer === undefined || losseToevoeging !== undefined) {
+  const cijfersEnRest = nummer === undefined ? null : /^(\d+)\s*-?\s*(.*)$/.exec(nummer);
+  if (!cijfersEnRest) {
     return { nummer, toevoeging: losseToevoeging };
   }
-  const match = /^(\d+)\s*-?\s*(.*)$/.exec(nummer);
-  return match ? { nummer: match[1], toevoeging: text(match[2]) } : { nummer };
+  const [, cijfers, rest] = cijfersEnRest;
+  return { nummer: cijfers, toevoeging: text([rest, losseToevoeging ?? ''].join(' ')) };
+}
+
+// The house number as the applicant wrote it, for a title. A separate addition goes directly behind it if it starts with a letter.
+export function huisnummerAlsTekst(huisnummer: unknown, toevoeging: unknown): string | undefined {
+  const nummer = text(huisnummer);
+  const losseToevoeging = text(toevoeging);
+  if (nummer === undefined || losseToevoeging === undefined) {
+    return nummer ?? losseToevoeging;
+  }
+  return /^\p{L}/u.test(losseToevoeging) ? `${nummer}${losseToevoeging}` : `${nummer} ${losseToevoeging}`;
 }
 
 export function jaNee(value: unknown): boolean | undefined {
