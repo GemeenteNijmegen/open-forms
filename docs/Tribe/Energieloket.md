@@ -26,7 +26,7 @@ Welk formulierveld waar terechtkomt, staat in de [mapping](../../src/submission-
 - De Tribe-lambda krijgt twee verwerkingen erbij: inwoner en VvE.
 - Het objecttype TribeVerzoek krijgt een uitgewerkt deel energieloket, waaraan Team Online de formuliervelden koppelt.
 - Er komt een tweede secret voor de Tribe-omgeving van het Energieloket.
-- Elke aanroep naar Tribe wordt gelogd met OF-nummer, object-UUID, stap, Tribe-ID en duur. Formulierinhoud staat niet in de logs van productie.
+- Elke aanroep naar Tribe wordt gelogd met OF-nummer, stap, Tribe-ID en duur. Formulierinhoud staat niet in de logs van productie. De stappen staan in de [Energieloket-README](../../src/submission-forwarder/tribe/energieloket/README.md).
 
 Autodelen blijft zoals het is. Wat er per PR wordt opgeleverd, staat in de [README bij de code](../../src/submission-forwarder/tribe/README.md).
 

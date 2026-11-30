@@ -78,10 +78,9 @@ gebruiken om een volgende payload te bouwen; dat is nog niet nodig voor Autodele
 
 ## Dry-run
 
-Op acceptatie staat de omgevingsvariabele `TRIBE_SEND_MODE` op `DRY_RUN`; op productie
-staat die op `LIVE`. Bij dry-run authenticeert de processor gewoon, maar slaat de POST
-naar Tribe over. De gemapte payload wordt dan alleen op `DEBUG`-niveau gelogd, dus in
-de praktijk alleen zichtbaar op acceptatie.
+De omgevingsvariabele `TRIBE_SEND_MODE` staat op acceptatie en productie op `LIVE`. Bij
+`DRY_RUN` authenticeert de processor gewoon, maar slaat de POST naar Tribe over en logt
+de gemapte payload op `DEBUG`.
 
 ## Een inzending volgen
 

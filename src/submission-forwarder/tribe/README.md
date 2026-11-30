@@ -30,30 +30,22 @@ flowchart TD
 
 ## 1. Secret en Bruno
 
-Opgeleverd in PR #828.
-
 - Docs: wat het Energieloket in Tribe doet, en dit overzicht.
 - Bruno: de Tribe-omgeving van het Energieloket met auth, een healthcheck en de keuzelijsten, verkenning van bestaande records, en testaanmeldingen voor inwoner en VvE die alle stappen in Tribe doen en weer opruimen.
 - Een tweede secret voor de Tribe-omgeving van het Energieloket, dat de lambda mag lezen.
 
 ## 2. Autodelen in eigen map
 
-Opgeleverd in PR #830.
-
 - De code van Autodelen (processor, mapper, constants en tests) in een eigen map, autodelen. Alleen verplaatst en importregels aangepast; gedrag en logs blijven gelijk.
 - Daarna komt het Energieloket in de map energieloket ernaast.
 
 ## 3. Objecttype
-
-Opgeleverd in PR #832.
 
 - Het deel energieloket in TribeVerzoek, met per veld welk formulierveld erbij hoort en waar het in Tribe komt. Ook velden die de formulieren nog niet vragen, zodat een nieuwe vraag geen nieuwe versie van het objecttype nodig heeft.
 - Het Zod-schema, met een voorbeeldobject per formulier.
 - De [mapping](energieloket/docs/mapping.md) per formulierveld en het [datamodel](energieloket/docs/datamodel.md), zodat Team Online de formulieren kan koppelen.
 
 ## 4. Mapping naar Tribe
-
-Deze PR. Nog geen aanroep naar Tribe.
 
 - Alle Tribe-ID's die het Energieloket gebruikt, met leesbare namen, in één bestand.
 - Per formulier een vertaling van het object naar wat er naar Tribe gaat: Persoon met Particulier, Woning of VvE, en de notitie. Zie de [Energieloket-README](energieloket/README.md).
@@ -62,11 +54,11 @@ Deze PR. Nog geen aanroep naar Tribe.
 
 ## 5. Persoon in Tribe
 
-De eerste echte aanroep naar Tribe.
+Deze PR. De eerste echte aanroep naar Tribe.
 
 - De lambda leest het secret van het Energieloket en kent de verwerking van het inwonerformulier.
 - De verwerking maakt een Persoon aan met naam, e-mail, telefoon en adres, en in dezelfde aanroep de rol Particulier waarmee hij straks aan de woning hangt.
-- Elke aanroep naar Tribe staat in de logs met OF-nummer, objectUuid, stap, Tribe-ID en duur.
+- Elke aanroep naar Tribe staat in de logs met het OF-nummer, de stap, de Tribe-ID en de duur.
 - Dezelfde inzending opnieuw verwerken maakt geen tweede persoon. Is de uitkomst van een aanroep onzeker, dan stopt de verwerking. Een nieuwe aanmelding van dezelfde persoon geeft wel een nieuwe persoon.
 - Acceptatie stuurt inzendingen echt naar Tribe, ook die van Autodelen.
 
