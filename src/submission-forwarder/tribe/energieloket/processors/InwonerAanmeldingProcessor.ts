@@ -6,6 +6,7 @@ import { TribeClient } from '../../client/TribeClient';
 import { TribeProcessingContext, TribeProcessResult, TribeSubmissionProcessor } from '../../support/TribeSubmissionProcessor.type';
 import { ENERGIELOKET_ENTITIES, EXTERN_IDENTIFIER } from '../constants';
 import { mapInwonerAanmelding } from '../mappers/inwoner-aanmelding';
+import { hasNaam, NAAM_ONBEKEND } from '../mappers/persoon';
 
 const TRACE_HANDLER_ID = 'tribe_processor';
 
@@ -17,6 +18,9 @@ export class InwonerAanmeldingProcessor implements TribeSubmissionProcessor {
     const aanmelding = mapInwonerAanmelding(request, { reference: context.reference, acceptance: false });
     if (aanmelding.choicesAsText.length > 0) {
       log.info('Answers sent to Tribe as text, not found in a Tribe choice list', { fields: aanmelding.choicesAsText });
+    }
+    if (!hasNaam(request.energieloket?.aanvrager ?? {})) {
+      log.info(`Submission has no name, Tribe Persoon gets last name ${NAAM_ONBEKEND}`, { field: 'aanvrager.naam' });
     }
 
     await client.authenticate();

@@ -2,6 +2,7 @@ import { TribeVerzoekSchema } from '../../../../shared/TribeVerzoek';
 import { TribeDuplicateRecordError } from '../../../errors/ErrorTypes';
 import inwoner from '../../test/samples/inwoner.json';
 import inwonerOutput from '../../test/samples/inwoner.output.json';
+import legeVelden from '../../test/samples/lege-velden.json';
 import { InwonerAanmeldingProcessor } from '../InwonerAanmeldingProcessor';
 
 jest.mock('../../../../shared/trace', () => ({ trace: jest.fn().mockResolvedValue(undefined) }));
@@ -65,5 +66,16 @@ describe('Energieloket inwoner in Tribe', () => {
       .rejects.toThrow(TribeDuplicateRecordError);
     expect(client.post).not.toHaveBeenCalled();
     expect(logger.error).toHaveBeenCalledWith('Tribe Persoon found more than once by external identifier, stopping', expect.objectContaining({ tribeIds: ['persoon-1', 'persoon-2'] }));
+  });
+
+  test('no name in the submission: logs that the Persoon gets the last name Naam onbekend', async () => {
+    const logger = fakeLogger();
+    const legeVeldenRequest = TribeVerzoekSchema.parse(legeVelden);
+
+    const legeVeldenContext = { ...context, reference: legeVeldenRequest.reference };
+
+    await new InwonerAanmeldingProcessor(logger).process(legeVeldenRequest, fakeClient([]) as any, legeVeldenContext);
+
+    expect(logger.info).toHaveBeenCalledWith('Submission has no name, Tribe Persoon gets last name Naam onbekend', { field: 'aanvrager.naam' });
   });
 });

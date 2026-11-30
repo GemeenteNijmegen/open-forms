@@ -142,7 +142,7 @@ De vertaling naar Tribe doen de mappers in de [Energieloket-README](../README.md
 
 ### Naam
 
-Beide formulieren hebben één naamveld, Tribe heeft voornaam, tussenvoegsel en achternaam. Zijn `aanvrager.voornaam` of `aanvrager.achternaam` gevuld, dan gebruikt de koppeling die. Anders komt `aanvrager.naam` in zijn geheel in de achternaam.
+Beide formulieren hebben één naamveld, Tribe heeft voornaam, tussenvoegsel en achternaam. Zijn `aanvrager.voornaam` of `aanvrager.achternaam` gevuld, dan gebruikt de koppeling die. Anders komt `aanvrager.naam` in zijn geheel in de achternaam. Is er geen naam ingevuld, dan wordt de achternaam "Naam onbekend".
 
 ### Keuzelijsten
 

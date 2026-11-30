@@ -2,8 +2,15 @@ import { externalId, postcode, setIfPresent, splitHuisnummer, text, TribeBody } 
 import { Energieloket } from '../../../shared/TribeVerzoek';
 import { ADRES_FIELDS, EXTERN_IDENTIFIER, PARTICULIER, PERSOON_FIELDS } from '../constants';
 
+// Tribe shows a Persoon and its Particulier by name; the form does not make the name required.
+export const NAAM_ONBEKEND = 'Naam onbekend';
+
 export type Aanvrager = NonNullable<Energieloket['aanvrager']>;
 export type Adres = NonNullable<Energieloket['adres']>;
+
+export function hasNaam(aanvrager: Aanvrager): boolean {
+  return [aanvrager.voornaam, aanvrager.achternaam, aanvrager.naam].some((value) => text(value) !== undefined);
+}
 
 export function hasAdres(adres: Adres | null | undefined): adres is Adres {
   return !!adres && [adres.postcode, adres.huisnummer, adres.huisnummertoevoeging, adres.straatnaam, adres.woonplaats].some((value) => text(value));
@@ -22,7 +29,7 @@ export function mapPersoon(aanvrager: Aanvrager, adres: Adres | undefined, refer
     setIfPresent(persoon, PERSOON_FIELDS.TUSSENVOEGSEL, text(aanvrager.tussenvoegsel));
     setIfPresent(persoon, PERSOON_FIELDS.ACHTERNAAM, achternaam);
   } else {
-    setIfPresent(persoon, PERSOON_FIELDS.ACHTERNAAM, text(aanvrager.naam));
+    persoon[PERSOON_FIELDS.ACHTERNAAM] = text(aanvrager.naam) ?? NAAM_ONBEKEND;
   }
   setIfPresent(persoon, PERSOON_FIELDS.EMAILADRES, text(aanvrager.emailadres));
   setIfPresent(persoon, PERSOON_FIELDS.TELEFOONNUMMER, text(aanvrager.telefoonnummer));
