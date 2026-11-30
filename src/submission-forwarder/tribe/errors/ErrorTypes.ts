@@ -33,3 +33,9 @@ export class TribeRequestError extends Error {
  * Never retried — there is no default environment and no silent fallback.
  */
 export class ConfigurationError extends Error { }
+
+/**
+ * Terminal: a step expects exactly one Tribe record but found more, for example two records with the same external identifier.
+ * Someone has to look in Tribe; picking one could link the submission to the wrong record.
+ */
+export class TribeDuplicateRecordError extends Error { }

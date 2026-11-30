@@ -1,6 +1,7 @@
 import { environmentVariables } from '@gemeentenijmegen/utils';
 import { autodelenAanmeldingProcessor } from './autodelen/processors/autodelen-aanmelding';
 import { TribeClientFactory } from './client/TribeClientFactory';
+import { InwonerAanmeldingProcessor } from './energieloket/processors/InwonerAanmeldingProcessor';
 import { TribeProcessorHandler } from './Handler';
 import { ProcessorRegistry } from './processors/ProcessorRegistry';
 
@@ -20,6 +21,7 @@ const env = environmentVariables([
 function buildRegistry(): ProcessorRegistry {
   const registry = new ProcessorRegistry();
   registry.register('AUTODELEN', 'AUTODELEN_AANMELDING', autodelenAanmeldingProcessor);
+  registry.register('ENERGIELOKET', 'ENERGIELOKET_INWONER', new InwonerAanmeldingProcessor());
   return registry;
 }
 
