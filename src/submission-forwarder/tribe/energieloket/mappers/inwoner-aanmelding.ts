@@ -1,6 +1,6 @@
 import { bekendheidAlsTekst, EnergieloketMappingContext, mapNotitie, regel } from './notitie';
 import { Adres, hasAdres, mapPersoon } from './persoon';
-import { checkedOptions, externalId, jaNee, joinText, mapChoice, number, optionLabel, postcode, setIfPresent, splitHuisnummer, text, TribeBody } from './waarden';
+import { checkedOptions, externalId, huisnummerAlsTekst, jaNee, joinText, mapChoice, number, optionLabel, postcode, setIfPresent, splitHuisnummer, text, TribeBody } from './waarden';
 import { Energieloket, TribeVerzoek } from '../../../shared/TribeVerzoek';
 import { EXTERN_IDENTIFIER, VERBETERING_WENS_IDS, VERWARMINGSSYSTEEM_IDS, WIJK_IDS_BY_NAME, WONING_FIELDS, WONINGTYPE_IDS, WOONPLAATS_IDS } from '../constants';
 
@@ -141,12 +141,15 @@ export function mapInwonerAanmelding(request: TribeVerzoek, context: Energieloke
   };
 }
 
-// Adres is the title of the Woning in the Tribe UI: "Straat 12a". Without a street the postcode takes its place.
+/**
+ * Adres is the title of the Woning in the Tribe UI: street and house number as written, such as "Straat 12a" or "Straat 12-14".
+ * Without a street the postcode takes its place.
+ */
 function mapWoningAdres(body: TribeBody, adres: Adres, notitie: Array<string | undefined>, choicesAsText: string[]): void {
   const { nummer, toevoeging } = splitHuisnummer(adres.huisnummer, adres.huisnummertoevoeging);
   const straat = text(adres.straatnaam);
   const postcodeWoning = postcode(adres.postcode);
-  const huisnummer = nummer === undefined ? toevoeging : `${nummer}${toevoeging ?? ''}`;
+  const huisnummer = huisnummerAlsTekst(adres.huisnummer, adres.huisnummertoevoeging);
   setIfPresent(body, WONING_FIELDS.ADRES, text([straat ?? postcodeWoning, huisnummer].filter((part) => part !== undefined).join(' ')));
   setIfPresent(body, WONING_FIELDS.STRAAT, straat);
   setIfPresent(body, WONING_FIELDS.HUISNUMMER, nummer);

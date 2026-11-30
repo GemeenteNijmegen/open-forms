@@ -150,7 +150,7 @@ Een keuzewaarde uit het formulier gaat naar de bijbehorende waarde in de Tribe-k
 
 ### Huisnummer en postcode
 
-`adres.huisnummer` mag een toevoeging bevatten. Is `adres.huisnummertoevoeging` leeg, dan splitst de koppeling `12a` in `12` en `a`. In Adres is het nummer een getal. De postcode gaat zonder spatie en in hoofdletters naar Tribe, zoals het loket ze invoert. De titel van de Woning is straat en huisnummer met de toevoeging eraan vast, zoals Voorbeeldstraat 12a; zonder straat staat de postcode op die plek.
+Het formulier vraagt het huisnummer als vrije tekst, dus `adres.huisnummer` kan 12, 12a, 12-14, 12 2 of 3 hs zijn. De cijfers vooraan zijn het nummer, de rest is de toevoeging; komt `adres.huisnummertoevoeging` los mee, dan staat die achter die rest. Zonder cijfers vooraan blijft het veld heel als nummer. In Adres is het nummer een getal. De postcode gaat zonder spatie en in hoofdletters naar Tribe, zoals het loket ze invoert. De titel van de Woning is de straat met het huisnummer zoals het is ingevuld, zoals Voorbeeldstraat 12a of Voorbeeldstraat 12-14; een losse toevoeging staat er zonder spatie achter als die met een letter begint. Zonder straat staat de postcode op die plek.
 
 ### Ja, nee, onbekend
 

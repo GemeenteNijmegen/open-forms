@@ -27,7 +27,7 @@ const VERHOUDING_EIGENDOM_BY_OPTION: Record<string, string> = {
   mixhuurkoop: VERHOUDING_EIGENDOM_IDS.MIX_HUUR_KOOP,
 };
 
-/** Option labels of the VvE form, for the text in Tribe. */
+/** Option labels of the VvE form, for the text in Tribe. The wishes use the same options as the improvements. */
 const LABELS = {
   soortWoningen: { benedenBovenhuizen: 'beneden-bovenhuizen', appartementencomplex: 'appartementencomplex', anders: 'anders' },
   soortVerhuur: { particuliereVerhuur: 'particuliere verhuur', verhuurDoorInvesteerderOfWoningcorporatie: 'verhuur door investeerder of woningcorporatie' },
@@ -124,7 +124,7 @@ export function mapVveAanmelding(request: TribeVerzoek, context: EnergieloketMap
 
   const verbeteringen = labels(vve.verbeteringenGedaan, LABELS.verbeteringen);
   setIfPresent(body, VVE_FIELDS.ANDERE_VERBETERING_GEDAAN, joinText([verbeteringen, text(vve.verbeteringenGedaanAnders)]));
-  setIfPresent(body, VVE_FIELDS.ANDERE_WENS, joinText([text(vve.verbeteringenGewenst), labels(vve.wensen, {})]));
+  setIfPresent(body, VVE_FIELDS.ANDERE_WENS, joinText([text(vve.verbeteringenGewenst), labels(vve.wensen, LABELS.verbeteringen)]));
 
   notitie.push(regel('Hoe heeft u van het Energieloket gehoord?', bekendheidAlsTekst(energieloket.bekendheid ?? {}, LABELS.kanalen)));
   notitie.push(regel('Bijgevoegd', joinText([vve.splitsingsakteToegevoegd === true ? 'splitsingsakte' : undefined,
