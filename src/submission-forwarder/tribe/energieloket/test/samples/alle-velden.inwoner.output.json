@@ -1,0 +1,101 @@
+{
+  "persoon": {
+    "FirstName": "TEST Zoë",
+    "MiddleName": "d'",
+    "LastName": "Tèstpersoon-Ünal",
+    "EmailAddress": "test-alle-velden@example.org",
+    "PhoneNumber": "0000000003",
+    "Address": {
+      "Street": "Proefstraat",
+      "HouseNumber": 2,
+      "HouseNumberSuffix": "bis",
+      "Postalcode": "0000AB",
+      "City": "Lent"
+    },
+    "Person": [
+      {
+        "@odata.type": "#OData.Relationship.Person.Private",
+        "_42468f04__ca16__47ed__9777__5daad9efffac": true,
+        "ExternalIds": [
+          {
+            "Service": "OpenForms",
+            "Type": "Energieloket.Particulier",
+            "Id": "OF-TEST-ALLE"
+          }
+        ]
+      }
+    ],
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Persoon",
+        "Id": "OF-TEST-ALLE"
+      }
+    ]
+  },
+  "woning": {
+    "_6d03d538__188f__4281__b857__00aa82ae173b": "Tést 's-Straat 12a",
+    "a381bd06__691d__4a71__a232__72edc01ef2b6": "Tést 's-Straat",
+    "fa93aaea__45e7__4d78__aef3__969879d15a2a": "12",
+    "a09a8140__4666__4317__af25__267c7708b3f1": "a",
+    "_6038fdfc__f70c__4ea0__8059__84b5ea804a9f": "0000AC",
+    "f44e4204__16dc__4e61__8d3b__aaadbe3a96af": {
+      "ID": "20266d61-8ff2-4a16-8e23-9f1d491a6410"
+    },
+    "ec0972f9__3a8d__439c__a6bf__9db14a37edbf": {
+      "ID": "e081d51c-bd6a-4880-9e0a-b9506f54d047"
+    },
+    "d2e76322__e9ce__4a80__beb9__bc261ca6f6e1": "1932",
+    "_137e5ec1__f901__4f3d__af0c__6a297dd5a0e0": 1200,
+    "f78a228c__c5d8__4e4e__8333__dacf8933b7a8": -800,
+    "_412a6c6b__8047__43da__81a7__d1195f7e6484": {
+      "ID": "38227034-73cd-47b1-8241-c3a963622338"
+    },
+    "_83676cbd__b582__41a4__ab5d__7118c914930a": "pelletkachel",
+    "e916919f__3831__45e4__bcdc__f3d2b9681d45": "8",
+    "_284583f2__ea5c__4db8__98a0__edc465012a5b": [
+      {
+        "ID": "7e1423c7-2597-4dd6-8835-5f58c1fb02ee"
+      },
+      {
+        "ID": "4833fc1f-c5f5-4fef-b6a6-6dc63508bcbf"
+      }
+    ],
+    "_8a65efb4__f017__487c__864a__a05adc8f1b3c": "tochtstrips",
+    "_9ef0d116__92c3__44a0__bfe2__92f073a07cbc": [
+      {
+        "ID": "4f6888c8-6105-4caf-90c8-d486a6d5dc70"
+      },
+      {
+        "ID": "4833fc1f-c5f5-4fef-b6a6-6dc63508bcbf"
+      }
+    ],
+    "_8e247522__abc7__4691__aaf5__5fc51260838b": "thuisbatterij",
+    "_89daa274__6739__4704__8f17__184b29669bc6": "via een lokale krant/wijkblad (testwijkblad), via de website van een lokale krant/wijkblad (testwebsite), via sociale media (testmedium), via andere acties van de gemeente (testactie), via een nieuwsbrief (testnieuwsbrief), anders (TEST bibliotheek)",
+    "b91d74ef__3c35__4c07__955f__7c19435d0d4f": true,
+    "_5bf9fdb7__65c8__4287__b5a9__45ace3eac221": false,
+    "_36378ff4__75b1__47c2__a618__b7762ada7d79": true,
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Woning",
+        "Id": "OF-TEST-ALLE"
+      }
+    ]
+  },
+  "notitie": {
+    "Content": "Referentie: OF-TEST-ALLE\nBuurt: Testwijk\nEnergielabel: C\nSlecht geïsoleerde bouwdelen: dak\nHoe wilt u dat de gemeente contact met u opneemt?: via e-mail\nOpmerkingen: TEST \"aanhalingstekens\" & <tekens>, een tab en een nieuwe regel",
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Notitie",
+        "Id": "OF-TEST-ALLE"
+      }
+    ]
+  },
+  "choicesAsText": [
+    "woning.buurt",
+    "woning.energielabel",
+    "woning.slechtGeisoleerdeBouwdelen"
+  ]
+}

@@ -108,10 +108,10 @@ Deze velden vraagt nog geen formulier. Ze staan in het objecttype zodat een form
 | `aanvrager.adres` (postcode, huisnummer, huisnummertoevoeging, straatnaam, woonplaats) | Adres van de Persoon, als het privé-adres anders is dan het adres van de woning |
 | `adres.huisnummertoevoeging` | Woning: Huisnummertoevoeging; Adres: Addition |
 | `woning.eigenaarBewoner` | Woning: Eigenaar/bewoner?; Particulier: Eigenaar/bewoner |
-| `woning.energielabel` | Woning: Energielabel (keuzelijst) |
+| `woning.energielabel` | notitie |
 | `woning.monument` | Woning: Monument? (ja of nee) |
 | `woning.buurt` | Woning: Buurt (keuzelijst Wijk); de naam van de wijk als tekst |
-| `woning.slechtGeisoleerdeBouwdelen` | Woning: Slecht geïsoleerde bouwdelen (keuzelijst, meerdere) |
+| `woning.slechtGeisoleerdeBouwdelen` | notitie |
 | `vve.verhoudingEigendom` | VvE: Verhouding eigendom (keuzelijst alleen koop, alleen huur, mix; de koppeling vertaalt de formulierwaarde) |
 | `vve.wensen` | VvE: Andere wens (tekst; Wensen voor verbetering heeft één waarde) |
 | `vve.contactpersonen` (per persoon naam, voornaam, tussenvoegsel, achternaam, emailadres, telefoonnummer) | Geen veld maar records: nog niet gebruikt. Bedoeld voor een Persoon met Particulier per contactpersoon, gekoppeld aan de VvE via Individual persons. |
@@ -138,6 +138,8 @@ Woning en VvE hebben veel meer velden dan de formulieren. Deze vult het loket ze
 
 ## Verwerking
 
+De vertaling naar Tribe doen de mappers in de [Energieloket-README](../README.md). Deze regels gelden voor beide formulieren.
+
 ### Naam
 
 Beide formulieren hebben één naamveld, Tribe heeft voornaam, tussenvoegsel en achternaam. Zijn `aanvrager.voornaam` of `aanvrager.achternaam` gevuld, dan gebruikt de koppeling die. Anders komt `aanvrager.naam` in zijn geheel in de achternaam.
@@ -148,11 +150,19 @@ Een keuzewaarde uit het formulier gaat naar de bijbehorende waarde in de Tribe-k
 
 ### Huisnummer en postcode
 
-`adres.huisnummer` mag een toevoeging bevatten. Is `adres.huisnummertoevoeging` leeg, dan splitst de koppeling `12a` in `12` en `a`. In Adres is het nummer een getal. De postcode gaat zonder spatie en in hoofdletters naar Tribe, zoals het loket ze invoert.
+Het formulier vraagt het huisnummer als vrije tekst, dus `adres.huisnummer` kan 12, 12a, 12-14, 12 2 of 3 hs zijn. De cijfers vooraan zijn het nummer, de rest is de toevoeging; komt `adres.huisnummertoevoeging` los mee, dan staat die achter die rest. Zonder cijfers vooraan blijft het veld heel als nummer. In Adres is het nummer een getal. De postcode gaat zonder spatie en in hoofdletters naar Tribe, zoals het loket ze invoert. De titel van de Woning is de straat met het huisnummer zoals het is ingevuld, zoals Voorbeeldstraat 12a of Voorbeeldstraat 12-14; een losse toevoeging staat er zonder spatie achter als die met een letter begint. Zonder straat staat de postcode op die plek.
 
 ### Ja, nee, onbekend
 
-VvE-vragen met `ja`, `nee` en `onbekend` gaan naar een ja/nee-veld in Tribe. Bij `onbekend` blijft het veld leeg en staat het antwoord in de notitie, want een leeg veld en nee zien er in Tribe hetzelfde uit.
+VvE-vragen met ja, nee en onbekend gaan naar een ja/nee-veld in Tribe. Bij onbekend blijft het veld leeg en staat het antwoord in de notitie, want een leeg veld en nee zien er in Tribe hetzelfde uit. Dat geldt voor elk ja/nee-veld met een ander antwoord dan ja of nee.
+
+### Tekst
+
+Witruimte voor en achter een antwoord gaat eraf en een harde spatie wordt een gewone spatie, ook in de notitie. Een antwoord dat daarna leeg is, gaat niet naar Tribe.
+
+### Notitie
+
+De notitie heeft per regel een vraag uit het formulier en het antwoord, in de volgorde van het formulier. Een keuze staat er met de tekst van de optie uit het formulier, bij selectievakjes de aangevinkte opties achter elkaar. Bij de adressenlijst van de VvE staat elk item op een eigen regel met al zijn sleutels en waarden. Bovenaan staat de referentie van de inzending, op acceptatie met TEST ACCEPTATIE als eerste regel. Een vraag zonder antwoord staat er niet in, en een regeleinde in een antwoord wordt een spatie. De bekendheid is één tekst met de toelichting tussen haakjes, zoals via sociale media (Facebook): bij het VvE-formulier in de notitie, bij het inwonerformulier in Andere bekendheid Energieloket.
 
 ## Vragen en antwoorden
 

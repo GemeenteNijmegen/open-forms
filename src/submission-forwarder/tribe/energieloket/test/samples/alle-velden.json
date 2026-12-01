@@ -12,8 +12,8 @@
       "voornaam": "TEST Zoë",
       "tussenvoegsel": "d'",
       "achternaam": "Tèstpersoon-Ünal",
-      "emailadres": "test@example.org",
-      "telefoonnummer": "0000000000",
+      "emailadres": "test-alle-velden@example.org",
+      "telefoonnummer": "0000000003",
       "contactVoorkeur": "viaEMail",
       "adres": {
         "postcode": "0000 AB",
@@ -24,7 +24,7 @@
       }
     },
     "adres": {
-      "postcode": "0000 AA",
+      "postcode": "0000 AC",
       "huisnummer": "12",
       "huisnummertoevoeging": "a",
       "straatnaam": "Tést 's-Straat",
@@ -61,15 +61,15 @@
       }
     },
     "vve": {
-      "naam": "TEST VvE Teststraat 1-11",
+      "naam": "TEST VvE Voorbeeldplein 1-11",
       "adressen": [
         {
-          "straatnaam": "Teststraat",
+          "straatnaam": "Voorbeeldplein",
           "huisnummers": "1 tot en met 11"
         },
         {
-          "straatnaam": "Proefplein",
-          "postcode": "0000 AA",
+          "straatnaam": "Proefsingel",
+          "postcode": "0000 AE",
           "huisnummers": "2-6 even"
         }
       ],
@@ -96,15 +96,16 @@
       "verbeteringenGedaanAnders": "nieuwe voordeuren",
       "verbeteringenGewenst": "zonnepanelen",
       "wensen": {
-        "dakisolatie": true
+        "dakisolatie": true,
+        "hrGlasInBestaandeKozijnen": true
       },
       "splitsingsakteToegevoegd": true,
       "mjopToegevoegd": false,
       "contactpersonen": [
         {
-          "naam": "TEST Tweede Testpersoon",
-          "emailadres": "test@example.org",
-          "telefoonnummer": "0000000000"
+          "naam": "TEST Tweede Contactpersoon",
+          "emailadres": "test-contactpersoon@example.org",
+          "telefoonnummer": "0000000004"
         }
       ]
     },

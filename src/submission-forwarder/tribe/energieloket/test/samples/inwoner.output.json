@@ -1,0 +1,93 @@
+{
+  "persoon": {
+    "LastName": "TEST Inwoner Volledig",
+    "EmailAddress": "test-inwoner@example.org",
+    "PhoneNumber": "0000000001",
+    "Address": {
+      "Street": "Voorbeeldstraat",
+      "HouseNumber": 12,
+      "HouseNumberSuffix": "a",
+      "Postalcode": "0000AA",
+      "City": "Nijmegen"
+    },
+    "Person": [
+      {
+        "@odata.type": "#OData.Relationship.Person.Private",
+        "ExternalIds": [
+          {
+            "Service": "OpenForms",
+            "Type": "Energieloket.Particulier",
+            "Id": "OF-ELINW001"
+          }
+        ]
+      }
+    ],
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Persoon",
+        "Id": "OF-ELINW001"
+      }
+    ]
+  },
+  "woning": {
+    "_6d03d538__188f__4281__b857__00aa82ae173b": "Voorbeeldstraat 12a",
+    "a381bd06__691d__4a71__a232__72edc01ef2b6": "Voorbeeldstraat",
+    "fa93aaea__45e7__4d78__aef3__969879d15a2a": "12",
+    "a09a8140__4666__4317__af25__267c7708b3f1": "a",
+    "_6038fdfc__f70c__4ea0__8059__84b5ea804a9f": "0000AA",
+    "f44e4204__16dc__4e61__8d3b__aaadbe3a96af": {
+      "ID": "20266d61-8ff2-4a16-8e23-9f1d491a6410"
+    },
+    "ec0972f9__3a8d__439c__a6bf__9db14a37edbf": {
+      "ID": "d7f17207-b2a9-4835-92e8-f78a12cc990a"
+    },
+    "d2e76322__e9ce__4a80__beb9__bc261ca6f6e1": "1932",
+    "_137e5ec1__f901__4f3d__af0c__6a297dd5a0e0": 1200,
+    "f78a228c__c5d8__4e4e__8333__dacf8933b7a8": 2500,
+    "_412a6c6b__8047__43da__81a7__d1195f7e6484": {
+      "ID": "38227034-73cd-47b1-8241-c3a963622338"
+    },
+    "_83676cbd__b582__41a4__ab5d__7118c914930a": "pelletkachel",
+    "e916919f__3831__45e4__bcdc__f3d2b9681d45": "8",
+    "_284583f2__ea5c__4db8__98a0__edc465012a5b": [
+      {
+        "ID": "7e1423c7-2597-4dd6-8835-5f58c1fb02ee"
+      },
+      {
+        "ID": "2729652b-85b8-4d20-b039-5fe64214f676"
+      },
+      {
+        "ID": "4833fc1f-c5f5-4fef-b6a6-6dc63508bcbf"
+      }
+    ],
+    "_8a65efb4__f017__487c__864a__a05adc8f1b3c": "tochtstrips",
+    "_9ef0d116__92c3__44a0__bfe2__92f073a07cbc": [
+      {
+        "ID": "fabf1d7d-0699-4416-a78e-e3ccbc8d6dc4"
+      },
+      {
+        "ID": "4f6888c8-6105-4caf-90c8-d486a6d5dc70"
+      }
+    ],
+    "_89daa274__6739__4704__8f17__184b29669bc6": "via een lokale krant/wijkblad (TEST wijkblad), via sociale media (TEST medium)",
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Woning",
+        "Id": "OF-ELINW001"
+      }
+    ]
+  },
+  "notitie": {
+    "Content": "Referentie: OF-ELINW001\nHoe wilt u dat de gemeente contact met u opneemt?: via e-mail",
+    "ExternalIds": [
+      {
+        "Service": "OpenForms",
+        "Type": "Energieloket.Notitie",
+        "Id": "OF-ELINW001"
+      }
+    ]
+  },
+  "choicesAsText": []
+}

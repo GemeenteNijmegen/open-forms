@@ -13,18 +13,18 @@ flowchart TD
     A["1. Secret en Bruno"]
     M["2. Autodelen in eigen map"]
     B["3. Objecttype"]
-    C["4. Persoon in Tribe"]
-    D["5. Inwoner: hele keten"]
-    E["6. Inwoner: alle velden"]
+    T["4. Mapping naar Tribe"]
+    C["5. Persoon in Tribe"]
+    D["6. Inwoner: hele keten"]
     F["7. VvE"]
     G["8. Bijlagen"]
 
     A --> M
     M --> B
-    B --> C
+    B --> T
+    T --> C
     C --> D
-    D --> E
-    E --> F
+    D --> F
     F -.->|optioneel| G
 ```
 
@@ -45,13 +45,22 @@ Opgeleverd in PR #830.
 
 ## 3. Objecttype
 
-Deze PR.
+Opgeleverd in PR #832.
 
 - Het deel energieloket in TribeVerzoek, met per veld welk formulierveld erbij hoort en waar het in Tribe komt. Ook velden die de formulieren nog niet vragen, zodat een nieuwe vraag geen nieuwe versie van het objecttype nodig heeft.
 - Het Zod-schema, met een voorbeeldobject per formulier.
 - De [mapping](energieloket/docs/mapping.md) per formulierveld en het [datamodel](energieloket/docs/datamodel.md), zodat Team Online de formulieren kan koppelen.
 
-## 4. Persoon in Tribe
+## 4. Mapping naar Tribe
+
+Deze PR. Nog geen aanroep naar Tribe.
+
+- Alle Tribe-ID's die het Energieloket gebruikt, met leesbare namen, in één bestand.
+- Per formulier een vertaling van het object naar wat er naar Tribe gaat: Persoon met Particulier, Woning of VvE, en de notitie. Zie de [Energieloket-README](energieloket/README.md).
+- Een antwoord dat niet in een Tribe-keuzelijst past, gaat als tekst mee.
+- Per scenario een voorbeeldinzending met de verwachte gegevens voor Tribe als test.
+
+## 5. Persoon in Tribe
 
 De eerste echte aanroep naar Tribe.
 
@@ -61,23 +70,16 @@ De eerste echte aanroep naar Tribe.
 - Dezelfde inzending opnieuw verwerken maakt geen tweede persoon. Is de uitkomst van een aanroep onzeker, dan stopt de verwerking. Een nieuwe aanmelding van dezelfde persoon geeft wel een nieuwe persoon.
 - Acceptatie stuurt inzendingen echt naar Tribe, ook die van Autodelen.
 
-## 5. Inwoner: hele keten
+## 6. Inwoner: hele keten
 
-- De Woning met de adresvelden, met straat en huisnummer als titel, gekoppeld aan de Particulier.
+- De Woning, gekoppeld aan de Particulier.
 - Een notitie op de woning, op acceptatie met TEST ACCEPTATIE bovenaan.
 - Ook deze stappen maken bij opnieuw verwerken geen dubbele records.
-
-## 6. Inwoner: alle velden
-
-- Alle velden van het inwonerformulier, met het Adres van de persoon en de keuzelijsten.
-- Een antwoord dat niet in een Tribe-keuzelijst past, gaat als tekst mee.
-- Per scenario een voorbeeldinzending met de verwachte Tribe-aanroepen als test.
 
 ## 7. VvE
 
 - De verwerking van het VvE-formulier: Persoon, Particulier en VvE.
 - Een notitie op de VvE met alles wat geen eigen veld in Tribe heeft.
-- Per scenario een voorbeeldinzending als test.
 - Docs voor beheer: een inzending volgen in de logs en opnieuw verwerken.
 
 Daarna gaan de formulieren live: Team Online koppelt ze aan het objecttype, het loket test op acceptatie, daarna productie. Daar hoort geen eigen PR bij.
