@@ -96,7 +96,11 @@ const EnvironmentConfigurations: { [key: string]: Configuration } = {
     deploymentEnvironment: Statics.gnOpenFormsProd,
     criticality: new Criticality('high'),
     logLevel: 'INFO',
-    submissionProcessingMonitor: { environmentName: 'Productie', diagnostics: true },
+    submissionProcessingMonitor: {
+      environmentName: 'Productie',
+      diagnostics: true,
+      dailyCheck: { emailSubmissionReport: true, emailEsfReport: true },
+    },
     urlSubscriptions: [
       {
         appId: 'APV',
