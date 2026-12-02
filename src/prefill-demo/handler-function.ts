@@ -17,7 +17,7 @@ export class HandlerFunction extends lambda.Function {
     super(scope, id, {
       description: 'src/prefill-demo/handler.lambda.ts',
       ...props,
-      runtime: new lambda.Runtime('nodejs24.x', lambda.RuntimeFamily.NODEJS),
+      runtime: new lambda.Runtime('nodejs24.x', lambda.RuntimeFamily.NODEJS, { supportsInlineCode: true }),
       handler: 'index.handler',
       code: lambda.Code.fromAsset(path.join(__dirname, '../../assets/prefill-demo/handler.lambda')),
     });
